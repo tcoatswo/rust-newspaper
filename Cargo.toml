@@ -3,7 +3,7 @@ name = "rust-newspaper"
 version = "0.2.0"
 edition = "2021"
 description = "Async map-reduce pipeline that fans out to an AI API and a quote feed, and renders a Wall Street-style newspaper of causal trade briefs (HTML, Markdown, and structured JSON)."
-license = "MIT-0"
+license = "MIT"
 
 # Library-first: embed via `rust_newspaper::{compose, run, Config}`; the binary
 # is a thin CLI over the same API.
