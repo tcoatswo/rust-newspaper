@@ -133,5 +133,5 @@ substantial risk of loss.
 
 ## License
 
-MIT-0 (MIT No Attribution) — see the repository-root [LICENSE](../LICENSE).
+MIT License — see [LICENSE](LICENSE).
 Commercial use permitted; no credit required.
