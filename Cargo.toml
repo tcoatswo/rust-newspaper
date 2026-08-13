@@ -1,0 +1,46 @@
+[package]
+name = "rust-newspaper"
+version = "0.2.0"
+edition = "2021"
+description = "Async map-reduce pipeline that fans out to an AI API and a quote feed, and renders a Wall Street-style newspaper of causal trade briefs (HTML, Markdown, and structured JSON)."
+license = "MIT-0"
+
+# Library-first: embed via `rust_newspaper::{compose, run, Config}`; the binary
+# is a thin CLI over the same API.
+[lib]
+name = "rust_newspaper"
+path = "src/lib.rs"
+
+[[bin]]
+name = "rust-newspaper"
+path = "src/main.rs"
+
+[dependencies]
+# Async runtime. We need the multi-thread scheduler, async filesystem writes
+# for the output artifacts, and timers for retry backoff.
+tokio = { version = "1", features = ["rt-multi-thread", "macros", "fs", "time"] }
+
+# HTTP client. rustls-tls keeps the build free of a system OpenSSL dependency,
+# which makes this crate portable across CI and container images.
+reqwest = { version = "0.12", default-features = false, features = ["json", "rustls-tls"] }
+
+# (De)serialization for the OpenAI/Perplexity-style chat-completion schema and
+# the structured JSON edition output.
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+
+# config.toml parsing (layered under environment variables).
+toml = "0.8"
+
+# Concurrency combinators for the map phase (join_all).
+futures = "0.3"
+
+# Datelines in the reader's local time zone.
+chrono = { version = "0.4", default-features = false, features = ["clock"] }
+
+# Ergonomic error propagation in the (few) places where failure is fatal.
+anyhow = "1"
+
+[profile.release]
+opt-level = 3
+lto = "thin"
